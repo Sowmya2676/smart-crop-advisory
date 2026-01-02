@@ -1,0 +1,14 @@
+[
+  {
+    "username": "admin",
+    "password": "admin123",
+    "role": "admin"
+  },
+  {
+    "name": "SOWMYA M",
+    "username": "sowmya26",
+    "password": "12345",
+    "city": "coimbatore",
+    "role": "user"
+  }
+]

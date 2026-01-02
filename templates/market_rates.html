@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Market Rates</title>
+    <style>
+        body { font-family: Poppins; background: #eef7ee; padding: 30px; }
+        .box { width: 800px; margin: auto; background: white; padding: 25px; border-radius: 12px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 10px; border: 1px solid #ccc; text-align: center; }
+        th { background: #28a745; color: white; }
+        button { padding: 10px; background: green; color: white; border: none; border-radius: 6px; }
+    </style>
+</head>
+
+<body>
+<div class="box">
+    <h2>Live Market Rates</h2>
+
+    <form method="POST">
+        <input type="text" name="crop" placeholder="Enter crop (Rice, Wheat, Tomato)" required>
+        <button type="submit">Get Rates</button>
+    </form>
+
+    {% if rates %}
+    <table>
+        <tr>
+            <th>Commodity</th>
+            <th>Market</th>
+            <th>State</th>
+            <th>Price (₹/Quintal)</th>
+            <th>Date</th>
+        </tr>
+
+        {% for r in rates %}
+        <tr>
+            <td>{{ r.commodity }}</td>
+            <td>{{ r.market }}</td>
+            <td>{{ r.state }}</td>
+            <td>{{ r.modal_price }}</td>
+            <td>{{ r.arrival_date }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% endif %}
+
+    <br>
+    <a href="/dashboard">↩ Back to Home</a>
+</div>
+</body>
+</html>

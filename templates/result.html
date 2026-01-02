@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Advisory Result</title>
+
+    <style>
+        body {
+            font-family: "Poppins", sans-serif;
+            background: #eef7ee;
+            padding: 0;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 30px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #2f8f2f;
+            margin-bottom: 10px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            color: #2f4f2f;
+            margin-top: 25px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .card {
+            background: #f7fff7;
+            padding: 18px;
+            border-radius: 10px;
+            border-left: 5px solid #31a431;
+            margin-bottom: 18px;
+        }
+
+        .disease-card {
+            background: #fff8e6;
+            border-left: 5px solid #ff9800;
+        }
+
+        .danger {
+            background: #ffe6e6;
+            border-left: 5px solid red;
+        }
+
+        p {
+            margin: 5px 0;
+            line-height: 1.6;
+        }
+
+        .confidence {
+            font-weight: bold;
+            color: #333;
+        }
+
+        .back-btn {
+            display: block;
+            margin: 20px auto;
+            width: 180px;
+            text-align: center;
+            padding: 12px;
+            background: #34a853;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 16px;
+            transition: 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: #2c8c47;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🌾 Crop Advisory Report</h1>
+
+    <!-- Crop Recommendation -->
+    <div class="card">
+        <div class="section-title">🌱 Recommended Crop</div>
+        <p><strong>{{ recommended_crop }}</strong></p>
+    </div>
+
+    <!-- Irrigation Advice -->
+    <div class="card">
+        <div class="section-title">💧 Irrigation Advice</div>
+        <p>{{ irrigation }}</p>
+    </div>
+
+    <!-- Fertilizer Advice -->
+    <div class="card">
+        <div class="section-title">🧪 Fertilizer Recommendation</div>
+        <p>{{ fertilizer }}</p>
+    </div>
+
+    <!-- Disease Detection -->
+    <div class="card disease-card">
+        <div class="section-title">🌿 Leaf Health Status</div>
+
+        {% if disease == "Healthy" %}
+            <p style="color: green; font-weight: bold;">Healthy ✓</p>
+
+        {% elif disease == "Diseased" %}
+            <p style="color: red; font-weight: bold;">Diseased ✗</p>
+
+        {% elif disease == "Deficiency" %}
+            <p style="color: #ff9800; font-weight: bold;">Nutrient Deficiency ⚠</p>
+
+        {% else %}
+            <p>No Image Uploaded</p>
+        {% endif %}
+
+        {% if confidence %}
+            <p class="confidence">Confidence: {{ confidence }}%</p>
+        {% endif %}
+    </div>
+    <hr>
+
+<h3>🌦 Weather-Based Prediction</h3>
+
+<p><b>City Weather Condition:</b> {{ weather_condition }}</p>
+<p><b>Temperature:</b> {{ temperature }} °C</p>
+<p><b>Rain (last 1 hour):</b> {{ rain_chance }} mm</p>
+
+<p style="color:red; font-weight:bold;">
+    {{ weather_alert }}
+</p>
+
+
+<!-- Weather Information -->
+<div class="card">
+    <div class="section-title">🌦️ Weather Information</div>
+    <p><strong>Condition:</strong> {{ weather_condition }}</p>
+    <p><strong>Temperature:</strong> {{ temperature }}°C</p>
+    <p><strong>Rain:</strong> {{ rain_chance }} mm</p>
+    <p><strong>Alert:</strong> {{ weather_alert }}</p>
+</div>
+
+<h2>Market Prices for {{ commodity }}</h2>
+
+{% if market_data %}
+<table border="1" cellpadding="10">
+    <tr>
+        <th>Market</th>
+        <th>Min Price</th>
+        <th>Max Price</th>
+        <th>Modal Price</th>
+    </tr>
+    {% for m in market_data %}
+    <tr>
+        <td>{{ m.market }}</td>
+        <td>₹{{ m.min_price }}</td>
+        <td>₹{{ m.max_price }}</td>
+        <td>₹{{ m.modal_price }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>No market data available.</p>
+{% endif %}
+
+<div class="card">
+    <div class="section-title">📊 Crop Suitability Score</div>
+    <p><strong>{{ suitability }}%</strong> suitable for cultivation</p>
+</div>
+
+
+
+    <!-- Detailed Advice -->
+    <div class="card danger">
+        <div class="section-title">📋 Advisory</div>
+        <p>{{ advice }}</p>
+    </div>
+
+    <a href="/dashboard">↩ Back to Home</a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Feedback</title>
+</head>
+<body>
+<h2>All User Feedback</h2>
+
+{% if feedbacks %}
+    <ul>
+    {% for fb in feedbacks %}
+        <li><strong>{{ fb.user }}:</strong> {{ fb.feedback }}</li>
+    {% endfor %}
+    </ul>
+{% else %}
+    <p>No feedback available.</p>
+{% endif %}
+</body>
+</html>

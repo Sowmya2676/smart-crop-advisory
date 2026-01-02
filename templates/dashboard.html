@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #eef5e6;
+            padding: 40px;
+        }
+        .box {
+            width: 420px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0px 0px 10px #c5d3b8;
+            text-align: center;
+        }
+        a {
+            display: block;
+            margin: 15px 0;
+            padding: 12px;
+            background: #28a745;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 18px;
+        }
+        a:hover {
+            background: #218838;
+        }
+        .logout {
+            background: #dc3545;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Smart Crop Advisory System</h2>
+
+    <a href="/home">🌱 Get Advisory</a>
+<a href="/alerts">🌦 Weather Alerts</a>
+<a href="/market_rates">📈 Market Rates</a>
+
+<a href="/daily_advisory">📋 Daily Advisory</a>
+<a href="/feedback">📝 Submit Feedback</a>
+
+{% if session['user'] == 'admin' %}
+    <a href="{{ url_for('admin_feedback') }}"> 📝 View Feedback</a>
+{% endif %}
+<a href="/logout">🚪 Logout</a>
+
+</div>
+
+</body>
+</html>
